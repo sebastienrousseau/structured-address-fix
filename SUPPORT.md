@@ -34,7 +34,7 @@ Larger asks may go to a 72-hour design comment window per
 - **Preferred**: [GitHub Security Advisories](https://github.com/sebastienrousseau/structured-address-fix/security/advisories/new)
   (private + tracked).
 - **Alternative**: email
-  [sebastian.rousseau@gmail.com](mailto:sebastian.rousseau@gmail.com).
+  [GitHub private reporting](https://github.com/sebastienrousseau/structured-address-fix/security/advisories/new).
 
 Disclosure timeline (per [`SECURITY.md`](SECURITY.md)): 3-day
 acknowledgement / 7-day initial assessment / 30-day fix-or-mitigation.
@@ -44,7 +44,7 @@ acknowledgement / 7-day initial assessment / 30-day fix-or-mitigation.
 Not formally offered today. For ad-hoc consulting / integration help, or to ask
 about a **premium rule pack** for a scheme not covered by the built-in
 policies, contact
-[sebastian.rousseau@gmail.com](mailto:sebastian.rousseau@gmail.com).
+[GitHub private reporting](https://github.com/sebastienrousseau/structured-address-fix/security/advisories/new).
 For long-term support arrangements, open a Discussion so we can
 explore whether a sponsorship or contract makes sense.
 
