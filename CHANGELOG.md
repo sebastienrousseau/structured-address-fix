@@ -5,6 +5,33 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.7] - 2026-12-05
+
+### Changed
+
+- Version moves to `0.0.7` in lockstep with `structured-address-fix-mcp`
+  0.0.7. No library code changes.
+- Dependency updates folded from Dependabot: pydantic 2.14.4 and
+  hypothesis 6.170.28 in `poetry.lock`; ruff 0.17.6, certifi 2026.11.20,
+  filelock 4.3.3, poetry 2.5.2 and mkdocs-material 9.8.2 in the
+  hash-pinned `requirements/*.txt`. The CI test and lint trees also move
+  pydantic from 2.13.4 to 2.14.4, and the test tree hypothesis from
+  6.156.6 to 6.170.28 (#52).
+- The release SBOM tooling moves to cyclonedx-bom 9.0.2; the release
+  job's `cyclonedx-py environment` command is unchanged and still emits
+  CycloneDX 1.6 (#48).
+- GitHub Actions: CodeQL 4.39.5, cosign-installer 4.1.4, sbom-action
+  0.24.4 and scorecard-action 2.6.0 (#51).
+- `requirements/build.in` raises its `certifi` floor to 2026.11.20 and
+  its `filelock` floor to 4.3.2; `requirements/docs.in` raises `certifi`
+  to 2026.11.20 and `mkdocs-material` to 9.8.2 (#52).
+
+### Security
+
+- The Suite Consistency workflow pins `actions/checkout` and
+  `actions/setup-python` by commit SHA, like every other workflow here,
+  which clears Scorecard's two open Pinned-Dependencies alerts.
+
 ## [0.0.6] - 2026-11-05
 
 ### Changed
