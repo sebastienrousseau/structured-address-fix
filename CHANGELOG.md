@@ -67,6 +67,30 @@ keeps the pair on one version number.
   The two ship as a pair and are kept on one number deliberately, so the
   bump happens on both even when only one of them changed.
 
+## [0.0.3] - 2026-08-28
+
+### Fixed
+
+- Findings no longer say an unstructured address "is rejected (since 14
+  November 2026)". Swift deferred the structured-address cutover on 27
+  August 2026 without a replacement date, so the config now exposes
+  `ANNOUNCED_CUTOVER`, `BINDING_CUTOVER` (`None` while no date binds) and
+  `CUTOVER_DEFERRED_ON`, and `cliff_phrase` returns the whole
+  parenthetical. `NOV_2026_CLIFF` stays as a deprecated alias. Severity
+  is unchanged (#20).
+- The release job's hash-pinned `requirements/build.txt` now carries
+  `typing-extensions`, which `anyio` needs, so `pip install
+  --require-hashes` no longer refuses the file (#21).
+
+### Changed
+
+- The repository ships `LICENSE-APACHE` and `LICENSE-MIT` for its
+  declared Apache-2.0 OR MIT licence (#16).
+- The mkdocs-material documentation site is built on pull requests and
+  published to GitHub Pages from `main`.
+- Dependency and GitHub Actions updates (#5, #6, #11, #12, #13, #14,
+  #15, #17, #18).
+
 ## [0.0.2] - 2026-07-17
 
 ### Changed
