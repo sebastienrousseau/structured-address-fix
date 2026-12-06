@@ -5,6 +5,33 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.7] - 2026-12-05
+
+### Changed
+
+- Version moves to `0.0.7` in lockstep with `structured-address-fix-mcp`
+  0.0.7. No library code changes.
+- Dependency updates folded from Dependabot: pydantic 2.14.4 and
+  hypothesis 6.170.28 in `poetry.lock`; ruff 0.17.6, certifi 2026.11.20,
+  filelock 4.3.3, poetry 2.5.2 and mkdocs-material 9.8.2 in the
+  hash-pinned `requirements/*.txt`. The CI test and lint trees also move
+  pydantic from 2.13.4 to 2.14.4, and the test tree hypothesis from
+  6.156.6 to 6.170.28 (#52).
+- The release SBOM tooling moves to cyclonedx-bom 9.0.2; the release
+  job's `cyclonedx-py environment` command is unchanged and still emits
+  CycloneDX 1.6 (#48).
+- GitHub Actions: CodeQL 4.39.5, cosign-installer 4.1.4, sbom-action
+  0.24.4 and scorecard-action 2.6.0 (#51).
+- `requirements/build.in` raises its `certifi` floor to 2026.11.20 and
+  its `filelock` floor to 4.3.2; `requirements/docs.in` raises `certifi`
+  to 2026.11.20 and `mkdocs-material` to 9.8.2 (#52).
+
+### Security
+
+- The Suite Consistency workflow pins `actions/checkout` and
+  `actions/setup-python` by commit SHA, like every other workflow here,
+  which clears Scorecard's two open Pinned-Dependencies alerts.
+
 ## [0.0.6] - 2026-11-05
 
 ### Changed
@@ -66,6 +93,30 @@ keeps the pair on one version number.
 - Version moved to `0.0.4` in step with `structured-address-fix-mcp`.
   The two ship as a pair and are kept on one number deliberately, so the
   bump happens on both even when only one of them changed.
+
+## [0.0.3] - 2026-08-28
+
+### Fixed
+
+- Findings no longer say an unstructured address "is rejected (since 14
+  November 2026)". Swift deferred the structured-address cutover on 27
+  August 2026 without a replacement date, so the config now exposes
+  `ANNOUNCED_CUTOVER`, `BINDING_CUTOVER` (`None` while no date binds) and
+  `CUTOVER_DEFERRED_ON`, and `cliff_phrase` returns the whole
+  parenthetical. `NOV_2026_CLIFF` stays as a deprecated alias. Severity
+  is unchanged (#20).
+- The release job's hash-pinned `requirements/build.txt` now carries
+  `typing-extensions`, which `anyio` needs, so `pip install
+  --require-hashes` no longer refuses the file (#21).
+
+### Changed
+
+- The repository ships `LICENSE-APACHE` and `LICENSE-MIT` for its
+  declared Apache-2.0 OR MIT licence (#16).
+- The mkdocs-material documentation site is built on pull requests and
+  published to GitHub Pages from `main`.
+- Dependency and GitHub Actions updates (#5, #6, #11, #12, #13, #14,
+  #15, #17, #18).
 
 ## [0.0.2] - 2026-07-17
 
